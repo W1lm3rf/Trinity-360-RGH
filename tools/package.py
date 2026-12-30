@@ -6,12 +6,12 @@ import zipfile
 from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--plugins", type=Path, help="Carpeta con los cuatro XEX de la distribución")
+parser.add_argument("--plugins", type=Path, help="Carpeta con los cuatro XEX y xbGuard/Configuration.bin")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
-archive = out / "Trinity-4.0.3-HDD.zip"
+archive = out / "Trinity-4.0.4-HDD.zip"
 files = ["HDD/launch.ini", "HDD/Trinity37/A.ini", "HDD/Trinity37/PerfilA.xex",
          "MANUAL.md", "XENON-FORGE-LICENSE.txt"]
 
@@ -54,7 +54,7 @@ check(digest(root / files[1]) == "1165d26ce599d7632f2bad5b41f025743e68ea798191e7
 check(digest(root / files[2]) == "f88bf2e013859cf9126f26826187892dab582a90f19861bbd50472e393aaf820",
       "El XEX difiere de la compilación 4.0.1")
 check((root / files[1]).read_bytes() in (root / files[2]).read_bytes(), "Perfil integrado incorrecto")
-# Empaquetar solo los binarios identificados, nunca los ajustes de la consola.
+# Incluir solo los archivos identificados por su contenido.
 payload = {name: (root / name).read_bytes() for name in files}
 for name, expected in plugin_hashes.items():
     path = (args.plugins or root / "HDD") / name
@@ -63,6 +63,15 @@ for name, expected in plugin_hashes.items():
     check(data.startswith(b"XEX2") and hashlib.sha256(data).hexdigest() == expected,
           f"El archivo {name} no coincide con la versión de referencia")
     payload[f"HDD/{name}"] = data
+
+config_name = "xbGuard/Configuration.bin"
+config_path = (args.plugins or root / "HDD") / config_name
+check(config_path.is_file(), f"Falta {config_name}")
+config_data = config_path.read_bytes()
+check(hashlib.sha256(config_data).hexdigest() ==
+      "d2ecb5f4744d5f9b783b680e5c936c06a406063724a01d3269af0c9a5d338092",
+      "Configuration.bin no coincide con la configuración de distribución")
+payload[f"HDD/{config_name}"] = config_data
 
 with zipfile.ZipFile(archive, "w") as z:
     for name in payload:
