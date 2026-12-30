@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
-archive = out / "Trinity-4.0.1-HDD.zip"
+archive = out / "Trinity-4.0.2-HDD.zip"
 files = ["HDD/launch.ini", "HDD/Trinity37/A.ini", "HDD/Trinity37/PerfilA.xex",
          "MANUAL.md", "XENON-FORGE-LICENSE.txt"]
 

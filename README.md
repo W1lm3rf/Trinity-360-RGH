@@ -1,4 +1,4 @@
-# Trinity 4.0.1 HDD para Xbox 360 RGH
+# Trinity 4.0.2 HDD para Xbox 360 RGH
 
 Elige cómo abrir Aurora desde el disco interno, sin cambiar el INI a mano en cada arranque.
 
@@ -7,13 +7,13 @@ Elige cómo abrir Aurora desde el disco interno, sin cambiar el INI a mano en ca
 | Sin pulsar botones | Aurora con las cinco entradas de plugins de DashLaunch vacías |
 | Manteniendo **A** | Carga xbdm, xbGuard, JRPC2 y RPC, comprueba que estén presentes y abre Aurora |
 
-[**Descargar Trinity 4.0.1 HDD (.zip)**](https://github.com/W1lm3rf/Trinity-360-RGH/releases/download/v4.0.1/Trinity-4.0.1-HDD.zip) · **[Manual de instalación y rutas](MANUAL.md)** · [Archivos para el disco](HDD/) · [Compilación](COMPILAR.md)
+[**Descargar Trinity 4.0.2 HDD (.zip)**](https://github.com/W1lm3rf/Trinity-360-RGH/releases/download/v4.0.2/Trinity-4.0.2-HDD.zip) · **[Manual de instalación y rutas](MANUAL.md)** · [Archivos para el disco](HDD/) · [Compilación](COMPILAR.md)
 
 ## Compatibilidad
 
 Para Xbox 360 RGH con disco interno. Requiere DashLaunch con las funciones de carga de módulos y cambio de opciones disponibles, Aurora en `Hdd:\Trinity37` y las cuatro dependencias del manual. Cada usuario aporta Aurora, los complementos y sus configuraciones. No requiere instalar nada en la NAND.
 
-Trinity solo asigna el botón **A**. La versión 4.0.0 se probó en consola. La 4.0.1 elimina los demás atajos y se ha verificado por compilación y revisión del paquete. Falta la prueba física de esta revisión.
+Trinity solo asigna el botón **A**. La compilación incluida está pendiente de prueba en consola.
 
 ## Cómo funciona
 
