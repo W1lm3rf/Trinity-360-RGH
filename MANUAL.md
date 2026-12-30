@@ -1,6 +1,8 @@
-# Trinity 4.0 HDD · Instalación rápida
+# Trinity 4.0.1 HDD · Instalación rápida
 
 Para Xbox 360 RGH con DashLaunch operativo, disco duro interno y Aurora. La carpeta `HDD` del paquete representa la raíz del disco interno, que algunos exploradores muestran como `Hdd1:`. **No crees una carpeta llamada HDD dentro del disco.**
+
+**Si actualizas desde 4.0.0**, reemplaza juntos `Trinity37/PerfilA.xex` y `Trinity37/A.ini`. Después sustituye `launch.ini` en la raíz. No mezcles versiones. El perfil nuevo está integrado en el ejecutable y solo el botón A tiene un atajo.
 
 ## 1. Antes de copiar
 

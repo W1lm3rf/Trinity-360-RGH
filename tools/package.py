@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
-archive = out / "Trinity-4.0.0-HDD.zip"
+archive = out / "Trinity-4.0.1-HDD.zip"
 files = ["HDD/launch.ini", "HDD/Trinity37/A.ini", "HDD/Trinity37/PerfilA.xex",
          "MANUAL.md", "XENON-FORGE-LICENSE.txt"]
 
@@ -28,6 +28,8 @@ def parse(name):
 
 
 normal, profile = map(parse, files[:2])
+check(set(normal["Paths"]) == {"default", "but_a"}, "Solo se admite el atajo A")
+check("Paths" not in profile, "A.ini no debe incluir atajos")
 check(normal["Paths"]["Default"] == r"Hdd:\Trinity37\Aurora.xex", "Ruta de Aurora")
 check(normal["Paths"]["BUT_A"] == r"Hdd:\Trinity37\PerfilA.xex", "Botón A")
 check(normal.getboolean("Settings", "liveblock"), "liveblock normal")
@@ -37,10 +39,11 @@ for i, name in enumerate(plugins, 1):
     key = f"plugin{i}"
     check(normal["Plugins"][key] == "", key)
     check(profile["Plugins"][key] == ("Hdd:\\" + name if name else ""), key)
-check(digest(root / files[1]) == "43b069a101dd1333a50d28a6e1844adae56775588a0e1f9c57098e3fcb786dcb",
+check(digest(root / files[1]) == "1165d26ce599d7632f2bad5b41f025743e68ea798191e73f596c23592b8ae7fd",
       "A.ini difiere del perfil integrado")
-check(digest(root / files[2]) == "aed56dd3a8e4b65cfe446e8655a870690a2f6c63f16357dbcd4732c49405784a",
-      "El XEX difiere del validado en consola")
+check(digest(root / files[2]) == "f88bf2e013859cf9126f26826187892dab582a90f19861bbd50472e393aaf820",
+      "El XEX difiere de la compilación 4.0.1")
+check((root / files[1]).read_bytes() in (root / files[2]).read_bytes(), "Perfil integrado incorrecto")
 with zipfile.ZipFile(archive, "w") as z:
     for name in files:
         info = zipfile.ZipInfo(name)

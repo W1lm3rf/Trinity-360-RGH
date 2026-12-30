@@ -1,4 +1,4 @@
-# Trinity 4.0 HDD para Xbox 360 RGH
+# Trinity 4.0.1 HDD para Xbox 360 RGH
 
 Elige cómo abrir Aurora desde el disco interno, sin cambiar el INI a mano en cada arranque.
 
@@ -7,17 +7,17 @@ Elige cómo abrir Aurora desde el disco interno, sin cambiar el INI a mano en ca
 | Sin pulsar botones | Aurora con las cinco entradas de plugins de DashLaunch vacías |
 | Manteniendo **A** | Carga xbdm, xbGuard, JRPC2 y RPC, comprueba que estén presentes y abre Aurora |
 
-[**Descargar Trinity 4.0 HDD (.zip)**](https://github.com/W1lm3rf/Trinity-360-RGH/releases/download/v4.0.0/Trinity-4.0.0-HDD.zip) · **[Manual de instalación y rutas](MANUAL.md)** · [Archivos para el disco](HDD/) · [Compilación](COMPILAR.md)
+[**Descargar Trinity 4.0.1 HDD (.zip)**](https://github.com/W1lm3rf/Trinity-360-RGH/releases/download/v4.0.1/Trinity-4.0.1-HDD.zip) · **[Manual de instalación y rutas](MANUAL.md)** · [Archivos para el disco](HDD/) · [Compilación](COMPILAR.md)
 
 ## Compatibilidad
 
-Probado en una Xbox 360 RGH con disco interno. Requiere DashLaunch con las funciones de carga de módulos y cambio de opciones disponibles, Aurora en `Hdd:\Trinity37` y las cuatro dependencias del manual. Cada usuario aporta Aurora, los complementos y sus configuraciones. No requiere instalar nada en la NAND.
+Para Xbox 360 RGH con disco interno. Requiere DashLaunch con las funciones de carga de módulos y cambio de opciones disponibles, Aurora en `Hdd:\Trinity37` y las cuatro dependencias del manual. Cada usuario aporta Aurora, los complementos y sus configuraciones. No requiere instalar nada en la NAND.
 
-El ejecutable y el perfil A son los probados en consola. La plantilla pública de arranque omite el acceso Y al selector anterior. B abre el dashboard y X abre Aurora. No se ha verificado cada combinación de kernel, versión de DashLaunch o plugin.
+Trinity solo asigna el botón **A**. La versión 4.0.0 se probó en consola. La 4.0.1 elimina los demás atajos y se ha verificado por compilación y revisión del paquete. Falta la prueba física de esta revisión.
 
 ## Cómo funciona
 
-DashLaunch lee `launch.ini` con los campos de plugins vacíos. El atajo A ejecuta `PerfilA.xex`, que verifica el archivo `A.ini` y carga los módulos en un orden fijo. El perfil es una referencia cerrada. No se interpreta como un segundo INI completo. Las entradas de rutas antiguas dentro de A.ini, incluida la de Y, no se ejecutan.
+DashLaunch lee `launch.ini` con los campos de plugins vacíos. El atajo A ejecuta `PerfilA.xex`, que verifica el archivo `A.ini` y carga los módulos en un orden fijo. El perfil es una referencia cerrada. No se interpreta como un segundo INI completo.
 
 El modo normal mantiene `liveblock` activo. El modo A solicita desactivarlo tras comprobar los módulos. Usa los plugins de depuración solo en una red de confianza. El selector no controla los complementos internos de Aurora ni garantiza acceso a servicios en línea.
 
