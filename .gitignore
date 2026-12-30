@@ -1,0 +1,8 @@
+.build/
+dist/
+*.log
+*.bak
+*.zip
+__pycache__/
+*.xex
+!HDD/Trinity37/PerfilA.xex
