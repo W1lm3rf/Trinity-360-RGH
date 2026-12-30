@@ -1,13 +1,17 @@
 """Comprueba la distribución HDD y empaqueta solo los archivos públicos."""
+import argparse
 import configparser
 import hashlib
 import zipfile
 from pathlib import Path
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--plugins", type=Path, help="Carpeta con los cuatro XEX de la distribución")
+args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
-archive = out / "Trinity-4.0.2-HDD.zip"
+archive = out / "Trinity-4.0.3-HDD.zip"
 files = ["HDD/launch.ini", "HDD/Trinity37/A.ini", "HDD/Trinity37/PerfilA.xex",
          "MANUAL.md", "XENON-FORGE-LICENSE.txt"]
 
@@ -34,7 +38,13 @@ check(normal["Paths"]["Default"] == r"Hdd:\Trinity37\Aurora.xex", "Ruta de Auror
 check(normal["Paths"]["BUT_A"] == r"Hdd:\Trinity37\PerfilA.xex", "Botón A")
 check(normal.getboolean("Settings", "liveblock"), "liveblock normal")
 check(not profile.getboolean("Settings", "liveblock"), "liveblock A")
-plugins = ["xbdm.xex", "xbGuard.xex", "JRPC2.xex", "RPC.xex", ""]
+plugin_hashes = {
+    "xbdm.xex": "94a9b2ac546e77d81227bf91d69d386e8018e50a9ae49b390b044cccf0f083b1",
+    "xbGuard.xex": "2aa9d1957e8d93ebc1ee94e587c3f12375b9ed244e047225f52a20e246e71080",
+    "JRPC2.xex": "b8e28591711e946966b5f7ff5d5a242bf50746c0e60466d8a2e55ce671651959",
+    "RPC.xex": "84bc49f05262a28fc195ae77b3bf6476dd87202cbcd2cc6266b3e32e03155a21",
+}
+plugins = [*plugin_hashes, ""]
 for i, name in enumerate(plugins, 1):
     key = f"plugin{i}"
     check(normal["Plugins"][key] == "", key)
@@ -44,16 +54,26 @@ check(digest(root / files[1]) == "1165d26ce599d7632f2bad5b41f025743e68ea798191e7
 check(digest(root / files[2]) == "f88bf2e013859cf9126f26826187892dab582a90f19861bbd50472e393aaf820",
       "El XEX difiere de la compilación 4.0.1")
 check((root / files[1]).read_bytes() in (root / files[2]).read_bytes(), "Perfil integrado incorrecto")
+# Empaquetar solo los binarios identificados, nunca los ajustes de la consola.
+payload = {name: (root / name).read_bytes() for name in files}
+for name, expected in plugin_hashes.items():
+    path = (args.plugins or root / "HDD") / name
+    check(path.is_file(), f"Falta {name}. Indica su carpeta con --plugins.")
+    data = path.read_bytes()
+    check(data.startswith(b"XEX2") and hashlib.sha256(data).hexdigest() == expected,
+          f"El archivo {name} no coincide con la versión de referencia")
+    payload[f"HDD/{name}"] = data
+
 with zipfile.ZipFile(archive, "w") as z:
-    for name in files:
+    for name in payload:
         info = zipfile.ZipInfo(name)
         info.create_system = 3
         info.external_attr = 0o100644 << 16
-        z.writestr(info, (root / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr(info, payload[name], compress_type=zipfile.ZIP_DEFLATED)
 with zipfile.ZipFile(archive) as z:
-    check(z.namelist() == files and z.testzip() is None, "ZIP incorrecto")
-    for name in files:
-        check(z.read(name) == (root / name).read_bytes(), name)
+    check(z.namelist() == list(payload) and z.testzip() is None, "ZIP incorrecto")
+    for name in payload:
+        check(z.read(name) == payload[name], name)
 checksum = digest(archive) + "  " + archive.name + "\n"
 (out / "SHA256SUMS.txt").write_bytes(checksum.encode("ascii"))
 print(checksum, end="")

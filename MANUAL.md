@@ -2,7 +2,7 @@
 
 > **Antes de empezar, guarda una copia de tu `Hdd:\launch.ini` fuera de la consola.**
 
-Copia los archivos en las siguientes rutas. `Hdd:\` es la raíz del disco interno.
+Con DashLaunch instalado, coloca Aurora y sus carpetas en `Hdd:\Trinity37\`. Copia el **contenido** de `HDD` a la raíz del disco interno. Conserva los archivos existentes de Aurora.
 
 | Archivo | Destino |
 |---|---|
