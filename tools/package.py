@@ -11,7 +11,7 @@ args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
-archive = out / "Trinity-4.1.0-beta.1-HDD.zip"
+archive = out / "Trinity-4.1.0-HDD.zip"
 files = ["HDD/launch.ini", "HDD/Trinity37/A.ini", "HDD/Trinity37/PerfilA.xex",
          "HDD/Trinity37/Inicio.xex", "CREDITOS.txt", "MANUAL.md", "XENON-FORGE-LICENSE.txt"]
 
