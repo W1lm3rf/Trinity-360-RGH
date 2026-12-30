@@ -6,3 +6,4 @@ dist/
 __pycache__/
 *.xex
 !HDD/Trinity37/PerfilA.xex
+!HDD/Trinity37/Inicio.xex

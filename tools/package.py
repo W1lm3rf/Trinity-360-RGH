@@ -11,9 +11,9 @@ args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
-archive = out / "Trinity-4.0.4-HDD.zip"
+archive = out / "Trinity-4.1.0-beta.1-HDD.zip"
 files = ["HDD/launch.ini", "HDD/Trinity37/A.ini", "HDD/Trinity37/PerfilA.xex",
-         "MANUAL.md", "XENON-FORGE-LICENSE.txt"]
+         "HDD/Trinity37/Inicio.xex", "CREDITOS.txt", "MANUAL.md", "XENON-FORGE-LICENSE.txt"]
 
 
 def digest(path):
@@ -34,7 +34,7 @@ def parse(name):
 normal, profile = map(parse, files[:2])
 check(set(normal["Paths"]) == {"default", "but_a"}, "Solo se admite el atajo A")
 check("Paths" not in profile, "A.ini no debe incluir atajos")
-check(normal["Paths"]["Default"] == r"Hdd:\Trinity37\Aurora.xex", "Ruta de Aurora")
+check(normal["Paths"]["Default"] == r"Hdd:\Trinity37\Inicio.xex", "Ruta de inicio")
 check(normal["Paths"]["BUT_A"] == r"Hdd:\Trinity37\PerfilA.xex", "Botón A")
 check(normal.getboolean("Settings", "liveblock"), "liveblock normal")
 check(not profile.getboolean("Settings", "liveblock"), "liveblock A")
@@ -51,9 +51,17 @@ for i, name in enumerate(plugins, 1):
     check(profile["Plugins"][key] == ("Hdd:\\" + name if name else ""), key)
 check(digest(root / files[1]) == "1165d26ce599d7632f2bad5b41f025743e68ea798191e73f596c23592b8ae7fd",
       "A.ini difiere del perfil integrado")
-check(digest(root / files[2]) == "f88bf2e013859cf9126f26826187892dab582a90f19861bbd50472e393aaf820",
-      "El XEX difiere de la compilación 4.0.1")
+check(digest(root / files[2]) == "709d0346bfc89d1937b18da7bc51fd23690d7f8abade9739e9e1a755aee258a3",
+      "PerfilA.xex no coincide con el de esta versión")
 check((root / files[1]).read_bytes() in (root / files[2]).read_bytes(), "Perfil integrado incorrecto")
+check(digest(root / files[3]) == "797a896d42da5ac32d6bd6383953e00dc21fe694ca0bfff25143446de2304758",
+      "Inicio.xex no coincide con el de esta versión")
+credit = "Trinity · Creado por W1lm3rf".encode("utf-16-be") + bytes(2)
+for name in files[2:4]:
+    binary = (root / name).read_bytes()
+    check(credit in binary and b"tr40:\\Aurora.xex" in binary, name)
+    for plugin in plugins[:-1]:
+        check((plugin.encode() in binary) == name.endswith("PerfilA.xex"), plugin)
 # Incluir solo los archivos identificados por su contenido.
 payload = {name: (root / name).read_bytes() for name in files}
 for name, expected in plugin_hashes.items():

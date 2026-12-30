@@ -12,6 +12,7 @@ Con DashLaunch instalado, coloca Aurora y sus carpetas en `Hdd:\Trinity37\`. Cop
 | `xbGuard/Configuration.bin` | `Hdd:\xbGuard\Configuration.bin` |
 | `JRPC2.xex` | `Hdd:\JRPC2.xex` |
 | `RPC.xex` | `Hdd:\RPC.xex` |
+| `Inicio.xex` | `Hdd:\Trinity37\Inicio.xex` |
 | `PerfilA.xex` | `Hdd:\Trinity37\PerfilA.xex` |
 | `A.ini` | `Hdd:\Trinity37\A.ini` |
 | `launch.ini` **(cópialo al final)** | `Hdd:\launch.ini` |

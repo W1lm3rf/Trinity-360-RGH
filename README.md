@@ -1,4 +1,6 @@
-# Trinity 4.0.4 HDD para Xbox 360 RGH
+# Trinity 4.1.0-beta.1 HDD para Xbox 360 RGH
+
+**Trinity · Creado por [W1lm3rf](https://github.com/W1lm3rf)**
 
 Elige cómo abrir Aurora desde el disco interno, sin cambiar el INI a mano en cada arranque.
 
@@ -7,9 +9,9 @@ Elige cómo abrir Aurora desde el disco interno, sin cambiar el INI a mano en ca
 | Sin pulsar botones | Aurora con las cinco entradas de plugins de DashLaunch vacías |
 | Manteniendo **A** | Carga xbdm, xbGuard, JRPC2 y RPC, comprueba que estén presentes y abre Aurora |
 
-[**Descargar Trinity 4.0.4 HDD (.zip)**](https://github.com/W1lm3rf/Trinity-360-RGH/releases/download/v4.0.4/Trinity-4.0.4-HDD.zip) · **[Manual de instalación y rutas](MANUAL.md)** · [Compilación](COMPILAR.md)
+[**Descargar Trinity 4.1.0-beta.1 HDD (.zip)**](https://github.com/W1lm3rf/Trinity-360-RGH/releases/download/v4.1.0-beta.1/Trinity-4.1.0-beta.1-HDD.zip) · **[Manual de instalación y rutas](MANUAL.md)** · [Compilación](COMPILAR.md)
 
-**Descarga el ZIP de la versión** para obtener el cargador, los dos INI, los cuatro plugins y la carpeta `xbGuard` con `Configuration.bin`. El ZIP automático de código fuente de GitHub no contiene los plugins.
+**Descarga el ZIP de la versión** para obtener los dos ejecutables de arranque, los dos INI, los cuatro plugins y la carpeta `xbGuard` con `Configuration.bin`. El ZIP automático de código fuente de GitHub no contiene los plugins.
 
 ## Requisitos
 
@@ -19,7 +21,9 @@ El paquete no requiere modificar la NAND. Esta distribución está pendiente de 
 
 ## Cómo funciona
 
-DashLaunch lee `launch.ini` con los campos de plugins vacíos. El atajo A ejecuta `PerfilA.xex`, que verifica el archivo `A.ini` y carga los módulos en un orden fijo. El perfil es una referencia cerrada. No se interpreta como un segundo INI completo.
+DashLaunch lee `launch.ini` con los campos de plugins vacíos. En el inicio normal, `Inicio.xex` muestra el crédito y abre Aurora. El atajo A ejecuta `PerfilA.xex`, que verifica el archivo `A.ini` y carga los módulos en un orden fijo. El perfil es una referencia cerrada. No se interpreta como un segundo INI completo.
+
+Los dos ejecutables solicitan una notificación de autoría antes de abrir Aurora y esperan dos segundos. La visibilidad del aviso depende de las notificaciones de la consola.
 
 El modo normal mantiene `liveblock` activo. El modo A solicita desactivarlo tras comprobar los módulos. Usa los plugins de depuración solo en una red de confianza. El selector no controla los complementos internos de Aurora ni garantiza acceso a servicios en línea.
 

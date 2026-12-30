@@ -1,0 +1,6 @@
+Trinity · Creado por W1lm3rf
+https://github.com/W1lm3rf/Trinity-360-RGH
+
+Autoría del selector de arranque Trinity para Xbox 360 RGH.
+Si compartes esta versión, conserva el crédito y el enlace al proyecto.
+Aurora, DashLaunch, Xenon Forge y los plugins pertenecen a sus respectivos autores.

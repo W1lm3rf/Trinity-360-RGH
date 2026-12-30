@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reconstruye solo el cargador HDD. No reemplaza el XEX distribuido.
+# Reconstruye los dos ejecutables HDD sin reemplazar los publicados.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 repo=$PWD
@@ -23,9 +23,17 @@ for f in src/sdk/libc/{memset,memcpy}.c src/sdk/crt/{title.S,main.c} src/crates/
   objs+=("$o")
 done
 wine bin/xex-link.exe link-script obj/title.x --manifest obj/xex.toml
-compile -DACTIVE=1 -DUSB_TEST=0 -fno-exceptions -fno-rtti obj/main.cpp -o obj/profile.o
-wine bin/ld.lld.exe -m elf32ppc -z norelro --no-rosegment -T obj/title.x --gc-sections -o obj/title1.elf "${objs[@]}" obj/profile.o
-wine bin/xex-link.exe obj/title1.elf obj/PerfilA1.xex --manifest obj/xex.toml
-wine bin/xex-link.exe imports obj/PerfilA1.xex
-cmp obj/PerfilA1.xex "$repo/HDD/Trinity37/PerfilA.xex"
-echo "El XEX compilado coincide con el publicado."
+for mode in 0 1 2; do
+  usb=0
+  name=Inicio
+  if [[ $mode == 1 ]]; then name=PerfilA; fi
+  if [[ $mode == 2 ]]; then name=PerfilA_USB; usb=1; fi
+  compile -DUSB_TEST=$usb -DACTIVE=$((mode != 0)) -fno-exceptions -fno-rtti obj/main.cpp -o "obj/$name.o"
+  wine bin/ld.lld.exe -m elf32ppc -z norelro --no-rosegment -T obj/title.x --gc-sections -o "obj/$name.elf" "${objs[@]}" "obj/$name.o"
+  wine bin/xex-link.exe "obj/$name.elf" "obj/$name.xex" --manifest obj/xex.toml
+  wine bin/xex-link.exe imports "obj/$name.xex" > "obj/$name.imports"
+done
+for name in Inicio PerfilA; do
+  cmp "obj/$name.xex" "$repo/HDD/Trinity37/$name.xex"
+done
+echo "Los dos XEX coinciden con los publicados."
